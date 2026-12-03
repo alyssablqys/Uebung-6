@@ -24,18 +24,20 @@ main.cpp:
 using namespace std;
 #include "Header.h"
 
-#define ANZAHL 100
+#define ANZ 100
 
-int main() 
+int main()
 {
     // 1. allocate dynamic array
-    int* messungen = new int[ANZAHL];
+    int* messungen = new int[ANZ];
 
     // 2. fill using pointer arithmetic
     int* ptr = messungen;
-    for (int i = 0; i < ANZAHL; i++)
+
+    for (int i = 0; i < ANZ; i++)
     {
         *ptr = getMeasurement();
+        cout << "Messwert " << i + 1 << ":" << *ptr << endl;
         ptr++;
     }
 
@@ -45,7 +47,7 @@ int main()
     int min = *ptr;
     int max = *ptr;
 
-    for (int i = 0; i < ANZAHL; i++) 
+    for (int i = 0; i < ANZ; i++)
     {
         int aktuellerWert = *ptr;
         summe += aktuellerWert;
@@ -54,7 +56,7 @@ int main()
         ptr++;
     }
 
-    double mittelwert = (double)summe / ANZAHL;
+    double mittelwert = (double)summe / ANZ;
 
     cout << "Mittelwert: " << mittelwert << endl;
     cout << "Kleinster Wert (Min): " << min << endl;
@@ -64,6 +66,4 @@ int main()
     delete[] messungen;
     messungen = NULL;
     ptr = NULL;
-
-    return 0;
 }
