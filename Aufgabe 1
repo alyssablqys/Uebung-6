@@ -25,7 +25,7 @@ main.cpp:
 #include "Header.h"
 using namespace std;
 
-#define ANZAHL 100
+#define ANZ 100
 
 int main()
 {
@@ -33,19 +33,21 @@ int main()
     int* messungen = NULL;
 
     // 2. allocate memory for 100 integers
-    messungen = (int*)malloc(ANZAHL * sizeof(int));
+    messungen = (int*)malloc(ANZ * sizeof(int));
 
     // verify that memory allocation was successful
-    if (messungen == NULL) 
+    if (messungen == NULL)
     {
         printf("Fehler: Speicher konnte nicht reserviert werden!\n");
-        return ;
+        return 1;
     }
 
     // 3. declare second pointer and fill the memory block using pointer arithmetic
     int* ptr = messungen;
-    for (int i = 0; i < ANZAHL; i++) {
+    for (int i = 0; i < ANZ; i++) 
+    {
         *ptr = getMeasurement();
+        cout << "Messwert " << i + 1 << ":" << *ptr << endl;
         ptr++; // Move pointer to the next integer in memory
     }
 
@@ -57,32 +59,24 @@ int main()
     int min = *ptr;
     int max = *ptr;
 
-    for (int i = 0; i < ANZAHL; i++)
+    for (int i = 0; i < ANZ; i++)
     {
         int aktuellerWert = *ptr;
         summe += aktuellerWert;
-
-        if (aktuellerWert < min) 
-        {
-            min = aktuellerWert;
-        }
-        if (aktuellerWert > max) 
-        {
-            max = aktuellerWert;
-        }
+        if (aktuellerWert < min) min = aktuellerWert;
+        if (aktuellerWert > max) max = aktuellerWert;
         ptr++;
     }
 
-    double mittelwert = (double)summe / ANZAHL;
+    double mittelwert = (double)summe / ANZ;
 
-    printf("Mittelwert: %.2f\n", mittelwert);
-    printf("Kleinster Wert (Min): %d\n", min);
-    printf("Groesster Wert (Max): %d\n", max);
+    cout << "Mittelwert: " << mittelwert << endl;
+    cout << "Kleinster Wert (Min): " << min << endl;
+    cout << "Groesster Wert (Max): " << max << endl;
+
 
     // 5. free the allocated memory to prevent memory leaks
     free(messungen);
     messungen = NULL;
     ptr = NULL;
-
-    return 0;
 }
