@@ -1,0 +1,69 @@
+header.h:
+// returns a random integer number from the range [min,max], default is [0,10]
+int getMeasurement(int min = 0, int max = 100);
+
+get.m.cpp:
+#include <stdlib.h>
+#include <time.h>
+
+int getMeasurement(int min, int max)
+{
+	static bool first = true;
+	// seed random number generator only if called the first time
+	if (first)
+	{
+		first = false;
+		srand(time(NULL));
+	}
+	// return one random number from the range [min, max]
+	return min + (rand() % (int)(max - min + 1));
+}
+
+main.cpp:
+#include <iostream>
+using namespace std;
+#include "Header.h"
+
+#define ANZAHL 100
+
+int main() 
+{
+    // 1. allocate dynamic array
+    int* messungen = new int[ANZAHL];
+
+    // 2. fill using pointer arithmetic
+    int* ptr = messungen;
+    for (int i = 0; i < ANZAHL; i++)
+    {
+        *ptr = getMeasurement();
+        ptr++;
+    }
+
+    // 3. calculate average, min, max
+    ptr = messungen;
+    long summe = 0;
+    int min = *ptr;
+    int max = *ptr;
+
+    for (int i = 0; i < ANZAHL; i++) 
+    {
+        int aktuellerWert = *ptr;
+        summe += aktuellerWert;
+        if (aktuellerWert < min) min = aktuellerWert;
+        if (aktuellerWert > max) max = aktuellerWert;
+        ptr++;
+    }
+
+    double mittelwert = (double)summe / ANZAHL;
+
+    cout << "Mittelwert: " << mittelwert << endl;
+    cout << "Kleinster Wert (Min): " << min << endl;
+    cout << "Groesster Wert (Max): " << max << endl;
+
+    // 4. free array memory 
+    delete[] messungen;
+    messungen = NULL;
+    ptr = NULL;
+
+    return 0;
+}
